@@ -168,6 +168,95 @@ int welcome() {
 	return 0;
 }
 
+int write_diary(string texts[], DATEE dates[], unsigned int prevSeals[], int size) {
+
+	int filled_entries_size = 0;
+	int empty_entries = 0;
+
+
+
+	system("cls");
+	cout << R"(
+
+	    _       ____     ____         _____    _   _    _____    ____    __   __
+	   / \     |  _ \   |  _ \       | ____|  | \ | |  |_   _|  |  _ \   \ \ / /
+	  / _ \    | | | |  | | | |      |  _|    |  \| |    | |    | |_) |   \ V / 
+	 / ___ \   | |_| |  | |_| |      | |___   | |\  |    | |    |  _ <     | |  
+	/_/   \_\  |____/   |____/       |_____|  |_| \_|    |_|    |_| \_\    |_|
+
+	----------------------------------------------------------------------------
+
+	)";
+
+
+
+
+
+	for (int i = 0; i < size; i++) {
+		if (texts[i].empty()) {
+			empty_entries++;
+		}
+	}
+
+
+
+	if (empty_entries == size) {
+		cout << "There are no entries. Please add the entries." << endl;
+	}
+
+
+	filled_entries_size = size - empty_entries;
+
+	if (filled_entries_size > 0) {
+		cout << "The following entries are already filled:" << endl;
+		for (int i = 0; i < size; i++) {
+			if (!(texts[i] == "")) {
+				cout << "\nEntry " << i + 1 << ": " << texts[i] << endl;
+			}
+		}
+	}
+
+
+	for (int i = 0; i < size; i++) {
+		if (texts[i].empty()) {
+			empty_entries++;
+		}
+	}
+
+	int entry_to_add = 0;
+
+	cout << "Please enter the number of entries you want to modify (max " << size << ") or press 0 to exit: ";
+	cin >> entry_to_add;
+
+	if (entry_to_add == 0) {
+		cout << "\nExiting the add entry menu." << endl;
+		system("pause");
+		return 0;
+	}
+
+	if (entry_to_add < 1 || entry_to_add > size) {
+		cout << "Invalid entry number. Exiting to main menu." << endl;
+		system("pause");
+		return 0;
+	}
+
+	cout << R"(-----------------------------------------------------------------------------)" << endl;
+
+	get_date(&dates[entry_to_add - 1]);
+
+	cout << "Please enter the text for entry " << entry_to_add << ": ";
+	cin.ignore(); // To ignore the newline character left in the buffer
+	getline(cin, texts[entry_to_add - 1]);
+
+	seal(texts, dates, prevSeals, size);
+
+	cout << endl;
+	cout << "Entry " << entry_to_add << " has been added/modified successfully." << endl;
+
+	system("pause");
+
+	return 0;
+}
 
 int seed() {
 	int seed_value = 6378 + 1944 + 4654;
