@@ -44,7 +44,79 @@ int fill_entries(string texts[], DATEE dates[], unsigned int prevSeals[], int si
 
 	return 0;
 }
+int tamper_entry(string texts[], DATEE dates[], int size) {
+	int filled_entries_size = 0;
+	int  empty_entries = 0;
+	int entry_to_add = 0;
+	system("cls");
 
+	cout << R"(
+			 _____     _     __  __   ____    _____   ____  
+			|_   _|   / \   |  \/  | |  _ \  | ____| |  _ \ 
+			  | |    / _ \  | |\/| | | |_) | |  _|   | |_) |
+			  | |   / ___ \ | |  | | |  __/  | |___  |  _ < 
+			  |_|  /_/   \_\|_|  |_| |_|     |_____| |_| \_\
+
+				 _____   _   _   _____   ____   __   __
+				| ____| | \ | | |_   _| |  _ \  \ \ / /
+				|  _|   |  \| |   | |   | |_) |  \ V / 
+				| |___  | |\  |   | |   |  _ <    | |  
+				|_____| |_| \_|   |_|   |_| \_\   |_|
+
+			--------------------------------------------------
+
+			You can tamper the entries in the diary by modifying them. Please select the entry you want to modify.
+)";
+	filled_entries_size = size - empty_entries;
+
+	for (int i = 0; i < size; i++) {
+		if (texts[i].empty()) {
+			empty_entries++;
+		}
+	}
+
+
+
+	if (empty_entries == size) {
+		cout << "There are no entries. Please add the entries." << endl;
+	}
+
+
+	if (filled_entries_size > 0) {
+		cout << "The following entries are already filled:" << endl;
+		for (int i = 0; i < size; i++) {
+			if (!(texts[i] == "")) {
+				cout << "\nEntry " << i + 1 << ": " << texts[i] << endl;
+			}
+		}
+	}
+
+	cout << "Please enter the number of entries you want to modify (max " << size << ") or press 0 to exit: ";
+	cin >> entry_to_add;
+
+	if (entry_to_add == 0) {
+		cout << "\nExiting the add entry menu." << endl;
+		system("pause");
+		return 0;
+	}
+
+	if (entry_to_add < 1 || entry_to_add > size) {
+		cout << "Invalid entry number. Exiting to main menu." << endl;
+		system("pause");
+		return 0;
+	}
+
+	cout << R"(-----------------------------------------------------------------------------)" << endl;
+
+	get_date(&dates[entry_to_add - 1]);
+
+	cout << "Please enter the text for entry " << entry_to_add << ": ";
+	cin.ignore(); // To ignore the newline character left in the buffer
+	getline(cin, texts[entry_to_add - 1]);
+
+
+	return 0;
+}
 
 int fullscreen() {
 
