@@ -25,7 +25,7 @@ int fullscreen();
 int main_menu();
 int display_entries(string texts[], DATEE dates[], int size, unsigned int actual_seals[], unsigned int prevSeals[]);
 int fill_entries(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int seed_value);
-
+void credits();
 int fill_entries(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int seed_value) {
 	
 	for (int i = 0; i<size; i++){
@@ -566,6 +566,26 @@ int main() {
 			system("pause");
 		}
 	}
+}
+void credits() {
+	system("cls");
+	cout << R"(
+      ____ ____  _____ ____ ___ _____ ____
+     / ___|  _ \| ____|  _ \_ _|_   _/ ___|
+    | |   | |_) |  _| | | | | |  | | \___ \
+    | |___|  _ <| |___| |_| | |  | |  ___) |
+     \____|_| \_\_____|____/___| |_| |____/
 
-
+    ------------------------------------------------
+    )" << endl;
+	cout << "Assignment 2: THE SEALED DIARY " << endl;
+	cout << "Detecting Tampering with Chained Checksums" << endl;
+	cout << "Course: Fundamentals of Computer Programming " << endl;
+	cout << "\nDeveloped By: \n" << endl;
+	cout << "1. Shaheer Ahmad Mirza - 586378" << endl;
+	cout << "2. Rameen Arjmand - 584654" << endl;
+	cout << "3. Hania Nauman - 591944" << endl;
+	cout << "\n NUST Islamabad" << endl;
+	cout << "\nThank you for using The Sealed Diary!" << endl;
+	system("pause");
 }
