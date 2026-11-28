@@ -14,17 +14,17 @@ struct DATEE{
 int get_date(DATEE* current_date);
 int tamper_entry(string texts[], DATEE dates[], int size);
 int welcome();
-int write_diary(string texts[], DATEE dates[], unsigned int prevSeals[], int size);
-int verify_diary(string texts[], DATEE dates[], unsigned int seals[], unsigned int prevSeals[], int size);
+int write_diary(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int seed_value);
+int verify_diary(string texts[], DATEE dates[], unsigned int seals[], unsigned int actual_seals[], int size, unsigned int seed_value);
 
-int seed();
-int seal(string texts[], DATEE dates[], unsigned int seals[], int size);
+int seed(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int* seed_value);
+int seal(string texts[], DATEE dates[], unsigned int seals[], int size, unsigned int seed_value);
 int fullscreen();
 int main_menu();
 int display_entries(string texts[], DATEE dates[], int size);
-int fill_entries(string texts[], DATEE dates[], unsigned int prevSeals[], int size);
+int fill_entries(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int seed_value);
 
-int fill_entries(string texts[], DATEE dates[], unsigned int prevSeals[], int size) {
+int fill_entries(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int seed_value) {
 	
 	for (int i = 0; i<size; i++){
 		get_date(&dates[i]);
@@ -40,7 +40,7 @@ int fill_entries(string texts[], DATEE dates[], unsigned int prevSeals[], int si
 	texts[8] = "Keep your thoughts safe in this digital diary.";
 	texts[9] = "Thank you for using the diary program.";
 
-	seal(texts, dates, prevSeals, size);
+	seal(texts, dates, actual_seals, size, seed_value);
 
 	return 0;
 }
@@ -168,7 +168,7 @@ int welcome() {
 	return 0;
 }
 
-int write_diary(string texts[], DATEE dates[], unsigned int prevSeals[], int size) {
+int write_diary(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int seed_value) {
 
 	int filled_entries_size = 0;
 	int empty_entries = 0;
@@ -248,7 +248,9 @@ int write_diary(string texts[], DATEE dates[], unsigned int prevSeals[], int siz
 	cin.ignore(); // To ignore the newline character left in the buffer
 	getline(cin, texts[entry_to_add - 1]);
 
-	seal(texts, dates, prevSeals, size);
+	
+
+	seal(texts, dates, actual_seals, size, seed_value);
 
 	cout << endl;
 	cout << "Entry " << entry_to_add << " has been added/modified successfully." << endl;
@@ -258,7 +260,7 @@ int write_diary(string texts[], DATEE dates[], unsigned int prevSeals[], int siz
 	return 0;
 }
 
-int verify_diary(string texts[], DATEE dates[], unsigned int seals[], unsigned int prevSeals[], int size) {
+int verify_diary(string texts[], DATEE dates[], unsigned int seals[], unsigned int actual_seals[], int size, unsigned int seed_value) {
 
 	system("cls");
 
@@ -283,10 +285,10 @@ int verify_diary(string texts[], DATEE dates[], unsigned int seals[], unsigned i
 
 )";
 
-	seal(texts, dates, seals, size);
+	seal(texts, dates, seals, size, seed_value);
 
 	for (int i = 0; i < size; i++) {
-		if (seals[i] != prevSeals[i]) {
+		if (seals[i] != actual_seals[i]) {
 			cout << "Entry " << i + 1 << " has been tampered with!" << endl;
 		}
 		else {
@@ -355,20 +357,40 @@ int display_entries(string texts[], DATEE dates[], int size) {
 	return 0;
 }
 
-int seed() {
-	int seed_value = 6378 + 1944 + 4654;
-	return 0;
+
+
+int seed(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int* seed_value) {
+
+	cout << "The seed value used for sealing is: " << *seed_value << endl;
+	cout << "This seed value is used to generate unique seals for each diary entry." << endl;
+	cout << "Would you like to change the seed value? (y/n): ";
+	char choice;
+	cin >> choice;
+
+	if (choice == 'y' || choice == 'Y') {
+		cout << "Enter the new seed value: ";
+		cin >> *seed_value;
+
+		seal(texts, dates, actual_seals, size, *seed_value);
+
+		cout << "The seed value has been updated to: " << *seed_value << endl;
+
+		system("pause");
+	}
+
+	return *seed_value;
 }
 
-int seal(string texts[], DATEE dates[],unsigned int seals[], int size) {
-	int seal_value = seed();
+int seal(string texts[], DATEE dates[],unsigned int seals[], int size, unsigned int seed_value) {
+
 
 	int string_length = 0;
 
 	for (int i = 0; i < size; i++) {
 		string_length = texts[i].length();
+		seals[i] = 0; // Initialize the seal to 0
 		for (int j = 0; j < string_length; j++) {
-			seals[i] += (((texts[i][j])*(j + 1)) + seal_value);
+			seals[i] += (((texts[i][j])*(j + 1)) + seed_value);
 		}
 		for (int i = 0; i < size; i++) {
 			seals[i] += (dates[i].seconds + dates[i].minutes + dates[i].hours + dates[i].day + dates[i].month + dates[i].year); // Add the date values to the seal
@@ -392,7 +414,8 @@ int main_menu() {
 	cout << "2. Display Entries\t\tDisplay all entries in the diary" << endl;
 	cout << "3. Verify Entries\t\tVerify the authenticity of entries" << endl;
 	cout << "4. Tamper Entry\t\t\tModify an existing entry" << endl;
-	cout << "5. Exit\t\t\t\tExit the program" << endl;
+	cout << "5. Seed Value\t\t\tDisplay the seed value used for sealing" << endl;
+	cout << "6. Exit\t\t\t\tExit the program" << endl;
 
 	cout << "-------------------------------------------------------------------" << endl;
 
@@ -414,18 +437,18 @@ int main() {
 	fullscreen();
 
 	const int MAX = 10; // Maximum number of entries in the diary
-
+	unsigned int seed_value = 6378 + 1944 + 4654;
 
 	DATEE dates[MAX];
 	string texts[MAX];// Array to store the diary entries
 	unsigned int seals[MAX];// Array to store the seals for each entry
-	unsigned int prevSeals[MAX];// Array to store the previous seals for each entry
+	unsigned int actual_seals[MAX];// Array to store the previous seals for each entry
 	int count = 0;
 	int main_menu_choice = 0;
 
-	fill_entries(texts, dates, prevSeals, MAX);
+	fill_entries(texts, dates, actual_seals, MAX, seed_value);
 
-	while (main_menu_choice != 5) {
+	while (main_menu_choice != 6) {
 		system("cls");
 		welcome();
 
@@ -433,18 +456,21 @@ int main() {
 		main_menu_choice = main_menu();
 		switch (main_menu_choice) {
 		case 1:
-			write_diary(texts, dates, prevSeals, MAX);
+			write_diary(texts, dates, actual_seals, MAX, seed_value);
 			break;
 		case 2:
 			display_entries(texts, dates, MAX);
 			break;
 		case 3:
-			verify_diary(texts, dates, seals, prevSeals, MAX);
+			verify_diary(texts, dates, seals, actual_seals, MAX, seed_value);
 			break;
 		case 4:
 			tamper_entry(texts, dates, MAX);
 			break;
 		case 5:
+			seed(texts, dates, actual_seals, MAX, &seed_value);
+			break;
+		case 6:
 			cout << "Exiting the program. Goodbye!" << endl;
 			break;
 		default:
