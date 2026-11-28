@@ -258,6 +258,103 @@ int write_diary(string texts[], DATEE dates[], unsigned int prevSeals[], int siz
 	return 0;
 }
 
+int verify_diary(string texts[], DATEE dates[], unsigned int seals[], unsigned int prevSeals[], int size) {
+
+	system("cls");
+
+
+	cout << R"(
+
+		__     __   _____   ____    ___   _____  __   __
+		\ \   / /  | ____| |  _ \  |_ _| |  ___| \ \ / /
+		 \ \ / /   |  _|   | |_) |  | |  | |_     \ V / 
+		  \ V /    | |___  |  _ <   | |  |  _|     | |  
+		   \_/     |_____| |_| \_\ |___| |_|       |_|  
+
+			 ____    ___      _      ____   __   __
+			|  _ \  |_ _|    / \    |  _ \  \ \ / /
+			| | | |  | |    / _ \   | |_) |  \ V / 
+			| |_| |  | |   / ___ \  |  _ <    | |  
+			|____/  |___| /_/   \_\ |_| \_\   |_|
+
+		------------------------------------------------
+
+		Verifying the integrity of the diary entries...
+
+)";
+
+	seal(texts, dates, seals, size);
+
+	for (int i = 0; i < size; i++) {
+		if (seals[i] != prevSeals[i]) {
+			cout << "Entry " << i + 1 << " has been tampered with!" << endl;
+		}
+		else {
+			cout << "Entry " << i + 1 << " is intact." << endl;
+		}
+	}
+
+	cout << "\nVerification complete." << endl;
+
+	cout << "Would you like to view the seals? (y/n): ";
+	char choice;
+	cin >> choice;
+
+	if (choice == 'y' || choice == 'Y') {
+		cout << "\nSeals:" << endl;
+		for (int i = 0; i < size; i++) {
+			cout << "Entry " << i + 1 << ": " << seals[i] << endl;
+		}
+	}
+
+	system("pause");
+	return 0;
+}
+
+int display_entries(string texts[], DATEE dates[], int size) {
+	system("cls");
+
+	int filled_entries_size = 0;
+
+	for (int i = 0; i < size; i++) {
+		if (!(texts[i] == "")) {
+			filled_entries_size++;
+		}
+	}
+
+	cout << R"(
+  	 ____     ___    ____     ____     _          _       __   __
+	|  _ \   |_ _|  / ___|   |  _ \   | |        / \      \ \ / /
+	| | | |   | |   \___ \   | |_) |  | |       / _ \      \ V / 
+	| |_| |   | |    ___) |  |  __/   | |___   / ___ \      | |  
+	|____/   |___|  |____/   |_|      |_____| /_/   \_\     |_|  
+
+	 _____    _   _    _____    ____     ___    _____    ____  
+	| ____|  | \ | |  |_   _|  |  _ \   |_ _|  | ____|  / ___| 
+	|  _|    |  \| |    | |    | |_) |   | |   |  _|    \___ \ 
+	| |___   | |\  |    | |    |  _ <    | |   | |___    ___) |
+	|_____|  |_| \_|    |_|    |_| \_\  |___|  |_____|  |____/
+
+      ----------------------------------------------------------------
+)";
+
+	cout << "There are " << filled_entries_size << " entries in the diary." << endl;
+
+	cout << "The following entries are filled:" << endl;
+	for (int i = 0; i < size; i++) {
+		if (!(texts[i] == "")) {
+			cout << "\nEntry " << i + 1 << ": Date: " << dates[i].day << " / " << dates[i].month << " / " << dates[i].year << " " << dates[i].hours << ":" << dates[i].minutes << ":" << dates[i].seconds << " -" << endl << "\t" << texts[i] << endl;
+		}
+	}
+
+	system("pause");
+
+
+
+
+	return 0;
+}
+
 int seed() {
 	int seed_value = 6378 + 1944 + 4654;
 	return 0;
@@ -336,16 +433,16 @@ int main() {
 		main_menu_choice = main_menu();
 		switch (main_menu_choice) {
 		case 1:
-			//write_diary(texts, dates, prevSeals, MAX);
+			write_diary(texts, dates, prevSeals, MAX);
 			break;
 		case 2:
-			//display_entries(texts, dates, MAX);
+			display_entries(texts, dates, MAX);
 			break;
 		case 3:
-			//verify_diary(texts, dates, seals, prevSeals, MAX);
+			verify_diary(texts, dates, seals, prevSeals, MAX);
 			break;
 		case 4:
-			//tamper_entry(texts, dates, MAX);
+			tamper_entry(texts, dates, MAX);
 			break;
 		case 5:
 			cout << "Exiting the program. Goodbye!" << endl;
