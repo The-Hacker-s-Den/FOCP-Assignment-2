@@ -361,8 +361,22 @@ int display_entries(string texts[], DATEE dates[], int size) {
 
 int seed(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int* seed_value) {
 
+	system("cls");
+
+	cout << R"(
+
+		  ____     _____     _____     ____  
+		 / ___|   | ____|   | ____|   |  _ \ 
+		 \___ \   |  _|     |  _|     | | | |
+		  ___) |  | |___    | |___    | |_| |
+		 |____/   |_____|   |_____|   |____/
+
+		--------------------------------------
+
+)";
+
 	cout << "The seed value used for sealing is: " << *seed_value << endl;
-	cout << "This seed value is used to generate unique seals for each diary entry." << endl;
+	cout << "This seed value is used to generate unique seals for each diary entry." << endl << endl;
 	cout << "Would you like to change the seed value? (y/n): ";
 	char choice;
 	cin >> choice;
