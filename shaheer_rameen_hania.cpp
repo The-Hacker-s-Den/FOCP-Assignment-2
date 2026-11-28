@@ -26,6 +26,7 @@ int main_menu();
 int display_entries(string texts[], DATEE dates[], int size, unsigned int actual_seals[], unsigned int prevSeals[]);
 int fill_entries(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int seed_value);
 void credits();
+void help();
 int fill_entries(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int seed_value) {
 	
 	for (int i = 0; i<size; i++){
@@ -497,6 +498,7 @@ int main_menu() {
 	cout << "4. Tamper Entry\t\t\tModify an existing entry" << endl;
 	cout << "5. Seed Value\t\t\tDisplay the seed value used for sealing" << endl;
 	cout << "6. Exit\t\t\t\tExit the program" << endl;
+	cout << "7. Credits \t\t\t\tDisplay credits of the program" << endl;
 
 	cout << "-------------------------------------------------------------------" << endl;
 
@@ -560,6 +562,9 @@ int main() {
 			break;
 		case 6:
 			cout << "Exiting the program. Goodbye!" << endl;
+			break;
+		case 7:
+			credits();
 			break;
 		default:
 			cout << "Invalid choice. Please try again." << endl;
