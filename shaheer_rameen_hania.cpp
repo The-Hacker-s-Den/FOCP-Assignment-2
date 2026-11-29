@@ -27,6 +27,7 @@ int display_entries(string texts[], DATEE dates[], int size, unsigned int actual
 int fill_entries(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int seed_value);
 void credits();
 void help();
+
 int fill_entries(string texts[], DATEE dates[], unsigned int actual_seals[], int size, unsigned int seed_value) {
 	
 	for (int i = 0; i<size; i++){
@@ -498,15 +499,20 @@ int main_menu() {
 	cout << "4. Tamper Entry\t\t\tModify an existing entry" << endl;
 	cout << "5. Seed Value\t\t\tDisplay the seed value used for sealing" << endl;
 	cout << "6. Exit\t\t\t\tExit the program" << endl;
-	cout << "7. Credits \t\t\t\tDisplay credits of the program" << endl;
+	cout << "7. Credits\t\t\t\tDisplay credits of the program" << endl;
+	cout << "8. Help\t\t\t\tDisplay usage instructions" << endl;
 
 	cout << "-------------------------------------------------------------------" << endl;
 
 	cout << "Enter your choice: ";
 
-	int choice;
+	int choice = 0;
 
-	cin >> choice;
+	if (!(cin >> choice)) {
+		cin.clear(); //resets error flag called failbit
+		cin.ignore(10000, '\n'); //removes invalid input
+		return 0; // triggers default switch case
+	}
 
 	//function to display the main menu
 	return choice;
@@ -566,6 +572,9 @@ int main() {
 		case 7:
 			credits();
 			break;
+		case 8:
+			help();
+			break;
 		default:
 			cout << "Invalid choice. Please try again." << endl;
 			system("pause");
@@ -592,5 +601,48 @@ void credits() {
 	cout << "3. Hania Nauman - 591944" << endl;
 	cout << "\n NUST Islamabad" << endl;
 	cout << "\nThank you for using The Sealed Diary!" << endl;
+	system("pause");
+}
+
+void help() {
+	system("cls");
+	cout << R"(
+     _   _ _____ _     ____
+    | | | | ____| |   |  _ \
+    | |_| |  _| | |   | |_) |
+    |  _  | |___| |___|  __/
+    |_| |_|_____|_____|_|
+
+    ------------------------------------------------
+    )" << endl;
+	cout << "HOW TO USE THE SEALED DIARY\n" << endl;
+	cout << "1. Add Entry:" << endl;
+	cout << "Add a new entry in sequential order." << endl;
+	cout << "Maximum capacity is 10 entries. \n" << endl;
+
+	cout << "2. Display Entries:" << endl;
+	cout << "View entries, dates and checksum values.\n" << endl;
+
+	cout << "3. Verify Entries:" << endl;
+	cout << "Check entries for tampering and broken links.\n" << endl;
+
+	cout << "4.Tamper Entry:" << endl;
+	cout << "Modify an existing entry for testing." << endl;
+	cout << "Re-sealing and link modification are optional.\n" << endl;
+
+	cout << "5. Seed Value:" << endl;
+	cout << "View the group seed and sample seals.\n" << endl;
+	cout << "6. Exit:" << endl;
+	cout << "   Close the application.\n" << endl;
+
+	cout << "7. Credits:" << endl;
+	cout << "   View developer information.\n" << endl;
+
+	cout << "8. Help:" << endl;
+	cout << "   Display these instructions.\n" << endl;
+
+	cout << "NOTE: Entries are stored temporarily in memory." << endl;
+	cout << "All changes are lost when the program closes." << endl;
+
 	system("pause");
 }
