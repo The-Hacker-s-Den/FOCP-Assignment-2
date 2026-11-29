@@ -114,7 +114,7 @@ int tamper_entry(string texts[], DATEE dates[], int size, unsigned int actual_se
 		}
 	}
 
-	cout << "Please enter the number of entries you want to modify (max " << size << ") or press 0 to exit: ";
+	cout << "\nEnter the entry number you want to modify(1 - " << size << "), or 0 to exit : ";
 	cin >> entry_to_add;
 
 	if (entry_to_add == 0) {
@@ -409,11 +409,11 @@ int display_entries(string texts[], DATEE dates[], int size, unsigned int actual
 	for (int i = 0; i < size; i++) {
 		if (!(texts[i] == "")) {
 			cout << "\nEntry " << i + 1 << ": Date: " << dates[i].day << " / " << dates[i].month << " / " << dates[i].year << " " << dates[i].hours << ":" << dates[i].minutes << ":" << dates[i].seconds << " -" << endl << "\t" << texts[i] << endl;
-			cout << "Previous Seal: " << prevSeals[i] << endl;
-			cout << "Current Seal: " << actual_seals[i] << endl;
+			cout << "\tPrevious Seal: " << prevSeals[i] << endl;
+			cout << "\tCurrent Seal: " << actual_seals[i] << endl;
 		}
 	}
-
+	cout << endl<<endl;
 	system("pause");
 
 
@@ -499,7 +499,7 @@ int main_menu() {
 	cout << "4. Tamper Entry\t\t\tModify an existing entry" << endl;
 	cout << "5. Seed Value\t\t\tDisplay the seed value used for sealing" << endl;
 	cout << "6. Exit\t\t\t\tExit the program" << endl;
-	cout << "7. Credits\t\t\t\tDisplay credits of the program" << endl;
+	cout << "7. Credits\t\t\tDisplay credits of the program" << endl;
 	cout << "8. Help\t\t\t\tDisplay usage instructions" << endl;
 
 	cout << "-------------------------------------------------------------------" << endl;
@@ -541,7 +541,7 @@ int main() {
 	prevSeals[0] = 0;
 
 	for (int i = 1; i < 4; i++) {
-		prevSeals[i] = actual_seals[i - 1];
+	prevSeals[i] = actual_seals[i - 1];
 	}
 
 	while (main_menu_choice != 6) {
