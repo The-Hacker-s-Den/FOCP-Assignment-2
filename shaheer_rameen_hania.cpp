@@ -269,7 +269,7 @@ int write_diary(string texts[], DATEE dates[], unsigned int actual_seals[], int 
 
 	int entry_to_add = 0;
 
-	cout << "Please enter the number of entries you want to modify (max " << size << ") or press 0 to exit: ";
+	cout << "\nEnter the entry number you want to add(1 - "<<size<<"), or 0 to exit : ";
 	cin >> entry_to_add;
 
 	if (entry_to_add == 0) {
